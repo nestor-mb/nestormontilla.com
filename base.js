@@ -18,8 +18,8 @@ const NM=(()=>{
  let tgt=0,tw=null,x=0,vx=0,tira=0,riel=false;
  /* el viaje arranca con la velocidad que ya llevabas: nunca da un tirón ni tarda en responder */
  o.to=(k,d)=>{k=clamp(Math.round(k),0,N);tgt=k;tira=0;const D=k-o.p,dist=Math.abs(D);if(dist<1e-4){tw=null;x=k;return}const S=Math.sign(D);
-  /* a más de una parada y media, un viaje largo: arranca y llega despacio, y la escena lo cruza de un solo salto */
-  if(!d&&!RM&&dist>1.5){const T=1.7+dist*.17;tw={a:o.p,b:k,t:0,d:T,m:0,l:1};return}
+  /* a más de una parada y media, un viaje largo: arranca y llega despacio, y el caballo lo recorre al galope */
+  if(!d&&!RM&&dist>1.5){const T=1.6+dist*.34;tw={a:o.p,b:k,t:0,d:T,m:0,l:1};return}
   const T=d||o.dur*(RM?.02:Math.min(2.1,Math.pow(dist,.55)));tw={a:o.p,b:k,t:0,d:T,m:S*clamp(o.v*T*S,dist*1.25,dist*2.9)}};
  o.paso=s=>o.to(clamp((tw?tw.b:Math.round(o.p))+s,0,N));
  let raton=false,wl=0,wmin=0,wt=-9e9,ws=0,acc=0;
