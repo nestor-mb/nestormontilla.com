@@ -1,0 +1,30 @@
+# Néstor Montilla
+
+> Growth Manager at Product Hackers. Before that I led acquisition at Bit2Me. Since 2016 I have sold my family’s honey online. I’m a Growth Manager at Product Hackers. I look for the spot where people get stuck in a digital product, suggest a fix and test it before calling it one.
+
+Contact: nestormontib@gmail.com. The site is in Spanish and English. The horse version needs WebGL; everything it says is also in the text versions below.
+
+## English
+
+- [Full text](https://nestormontilla.com/nestor-montilla-en.md): every stop, every detail card and every easter egg
+- [One-minute version](https://nestormontilla.com/summary.html): work, projects and contact
+- [Horse version](https://nestormontilla.com/en.html): the interactive site
+
+## Español
+
+- [Texto completo](https://nestormontilla.com/nestor-montilla.md): todas las paradas, fichas y guiños
+- [En un minuto](https://nestormontilla.com/resumen.html): trabajo, proyectos y contacto
+- [Versión a caballo](https://nestormontilla.com/): la web interactiva
+
+## Projects
+
+- [Histoguessr](https://histoguessr.fun/): A game where you guess the year of each event. Free, with a daily challenge and more than 80 collections.
+- [The first 72 hours](https://github.com/nestor-mb/the-first-72-hours-of-cro): A preprint on 43 ASOS A/B tests. The upshot: being ahead on day three says less than it seems.
+- [SmartBench](https://github.com/nestor-mb/ux-benchmark-skill): Compares websites against the same criteria, with screenshots. A year of work that AI left behind. The code is open.
+- [Dulcimelis](https://dulcimelis.com/): The online shop for my family’s honey. More than 600 orders a year. In 2021, one came from Mugaritz.
+
+## Elsewhere
+
+- [CV](https://drive.google.com/file/d/1dO7YcsdXtyZ3pSWDPKbExpQCjaUG7JkZ/view)
+- [LinkedIn](https://www.linkedin.com/in/nestormontillabarriel/)
+- [GitHub](https://github.com/nestor-mb)
