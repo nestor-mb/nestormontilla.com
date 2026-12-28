@@ -155,19 +155,19 @@ try{const k=sessionStorage.getItem('galope-p');if(k!==null){sessionStorage.remov
 NM.fonts('400 30px "Bagel Fat One"').then(prepara).then(()=>NM.loop((dt,t,draw)=>{
  if(NM.RM)t=40;
  const p=NM.p,v=(p-lastP)/Math.max(dt,.001);lastP=p;const mb=NM.mob,k=Math.min(6,Math.floor(p)),fr=p-k,s=Math.sin,VL=NM.lejos;
- if(Math.abs(v)>.06&&!(ag&&ag.on))pasT=0,pasR=7;{const a=pas;pas+=(pasT-pas)*(1-Math.exp(-dt*pasR));if(Math.abs(pasT-pas)<.0004)pas=pasT;pasV=(pas-a)/Math.max(dt,.001)}const pe=p+pas,sp=VL?1-ss(.88,1,VL.u):NM.TEST&&fr?1:clamp(Math.max(Math.abs(v)*2.6,Math.abs(pasV)*1.9));if(Math.abs(v)<.04&&Math.abs(pasV)>.05)dir=pasV>0?1:-1;run+=(sp-run)*Math.min(1,dt*(sp>run?6:9));if(Math.abs(v)>.04)dir=v>0?1:-1;
+ if(Math.abs(v)>.06&&!(ag&&ag.on))pasT=0,pasR=7;{const a=pas;pas+=(pasT-pas)*(1-Math.exp(-dt*pasR));if(Math.abs(pasT-pas)<.0004)pas=pasT;pasV=(pas-a)/Math.max(dt,.001)}const pe=p+pas,sp=VL?0:NM.TEST&&fr?1:clamp(Math.max(Math.abs(v)*2.6,Math.abs(pasV)*1.9));if(Math.abs(v)<.04&&Math.abs(pasV)>.05)dir=pasV>0?1:-1;run+=(sp-run)*Math.min(1,dt*(sp>run?6:9));if(Math.abs(v)>.04)dir=v>0?1:-1;
  alzaT+=dt;pir+=dt;salu+=dt;alza=alzaT<1.25?s(Math.min(1,alzaT/.34)*Math.PI/2)*(1-ss(.72,1.25,alzaT)):0;
  planet.rotation.z=pe*STEP;clouds.rotation.z=pe*STEP*.55+t*.012;ZN.forEach((g,i)=>{let d=Math.abs(i-pe);d=Math.min(d,Math.abs(8-d));g.visible=d<2.6});
  /* objetos que brotan con un muelle al acercarse; en un viaje largo, solo los de la salida y los de la llegada */
  for(const b of BR){let d=Math.abs(b.s-pe);d=Math.min(d,Math.abs(8-d));const T=d<.66-b.r&&(!VL||Math.abs(b.s-VL.a)<.66||Math.abs(b.s-VL.b)<.66)?1:0;if(NM.TEST||NM.RM)b.e=T;else if(b.e!==T||b.v){b.v+=((T-b.e)*150-b.v*(T?13:22))*dt;b.e+=b.v*dt;if(Math.abs(T-b.e)<.001&&Math.abs(b.v)<.01){b.e=T;b.v=0}}const e=Math.max(.0001,b.e);b.o.visible=e>.01;b.o.position.y=RP-.06;b.o.scale.set(b.k*(.6*e+.4*Math.min(1,e)),b.k*e,b.k*(.6*e+.4*Math.min(1,e)));if(b.ry0===undefined)b.ry0=b.o.rotation.y;b.o.rotation.y=b.ry0+(b.ry||0);if(b.hop||b.sq){b.o.position.y+=b.hop;b.o.scale.y*=1+b.sq;b.o.scale.x*=1-b.sq*.5;b.o.scale.z*=1-b.sq*.5}}
- ph+=dt*(3.2+run*9.6+vuelo*5)*(run>.03?1:0);ry+=((dir>0?0:Math.PI)-ry)*Math.min(1,dt*7);H.rotation.y=ry;
+ ph+=dt*(3.2+run*9.6)*(run>.03?1:0);ry+=((dir>0?0:Math.PI)-ry)*Math.min(1,dt*7);H.rotation.y=ry;
  jv-=22*dt;jy+=jv*dt;if(jy<0){jy=0;jv=0}
- /* siempre al galope; en un viaje largo aprieta el paso y la cámara se aleja un poco */
- const u=VL?VL.u:0,cima=VL?ss(0,.3,u)*(1-ss(.7,1,u)):0;vuelo+=(cima-vuelo)*(1-Math.exp(-dt*6));if(!VL&&vuelo<.004)vuelo=0;
- const alto=jy,air=ss(.05,.5,alto);
+ /* de una parada a la siguiente, siempre al galope; en un viaje largo (Contacto), un solo salto que cruza el planeta y aterriza justo en la parada */
+ const u=VL?VL.u:0,cima=VL?ss(0,.42,u)*(1-ss(.58,1,u)):0;vuelo+=(cima-vuelo)*(1-Math.exp(-dt*9));if(!VL&&vuelo<.004)vuelo=0;
+ const arco=vuelo*3.1,vu=VL?(ss(0,.16,u)-ss(.16,.42,u)-ss(.58,.84,u)+ss(.84,1,u))*.38*dir:0,alto=jy+arco,air=ss(.05,.5,alto);
  const g=run*(1-air*.75),q=1-g,pq=Math.floor(ph/.5)*.5,tq=Math.floor(t*12)/12;Mt.U.t.value=WU.t.value=t;
  const al=alza*.80,ex=-.6+.6*Math.cos(al)-1.25*s(al);
- HB.position.x=ex;HB.rotation.z=al+g*s(pq+.5)*.085+q*s(tq*1.8)*.004+clamp(jv*.045,-.3,.35)*(jy>.02?1:0);{const q=clamp(pir/.86),e=q*q*(3-2*q);HB.rotation.z+=pirM==='voltereta'&&e<1?e*TAU:0;H.rotation.y+=pirM==='giro'&&e<1?e*TAU:0}
+ HB.position.x=ex;HB.rotation.z=al+g*s(pq+.5)*.085+q*s(tq*1.8)*.004+clamp(jv*.045,-.3,.35)*(jy>.02?1:0)+vu*.8;{const q=clamp(pir/.86),e=q*q*(3-2*q);HB.rotation.z+=pirM==='voltereta'&&e<1?e*TAU:0;H.rotation.y+=pirM==='giro'&&e<1?e*TAU:0}
  for(const l of lg)Mt.pata(l,pq,g,air,al,q,tq);
  /* el casco más bajo toca siempre el suelo, salvo en la fase de vuelo del galope */{HB.position.y=1.32;H.updateMatrixWorld(true);let mi=9,ap=0;for(const l of lg){mi=Math.min(mi,l.c.matrixWorld.elements[13]);let u=pq/TAU+l.o;u-=Math.floor(u);ap=Math.max(ap,ss(-.05,.06,u)*(1-ss(.21,.32,u)),u>.95?(u-.95)*10:0)}let v=1.32-(mi-.225);v=lerp(v,1.32,Math.max(ss(0,.5,air),pir<.9?1:0));HB.position.y=v+alto+.13*(1-ap)*g}
  HB.scale.set(1,1,1+q*s(tq*1.9)*.004);
@@ -187,11 +187,11 @@ NM.fonts('400 30px "Bagel Fat One"').then(prepara).then(()=>NM.loop((dt,t,draw)=
  hemi.color.copy(ua).lerp(c1.set('#ffffff'),.75);hemi.groundColor.set('#a08a80').convertSRGBToLinear();hemi.intensity=.92*lerp(1,.5,nn);sun.color.set(nn>.6?'#a9bfff':!luzX&&k>=5?'#ffc48c':luzX==='alba'?'#ffd9bd':'#fff0da').convertSRGBToLinear();sun.intensity=1.12*lerp(1,.7,nn);for(const q in KR){const m=KR[q];if(m.userData.luz)m.emissiveIntensity=.12+nn*1.5}
  if(fg!==fgk){fgk=fg;document.documentElement.style.setProperty('--fg',fg)}
  sun.position.set((luzX==='alba'?-1:lerp(-.9,.75,p/7))*9+2,13,9);
- /* cámara: en un viaje largo se aleja un poco */
- const o=mb?2:0;if(cx===null||NM.TEST){cx=1;cP.copy(CAM[o]);cL.copy(CAM[o+1])}const kc=1-Math.exp(-dt*3.2);cP.lerp(CAM[o],kc);cL.lerp(CAM[o+1],kc);const ds=cP.distanceTo(cL),ox=NM.has&&!NM.touch?NM.px:0;lz+=(ox-lz)*dt*3;
- cam.position.set(cP.x+lz*2.4,cP.y+jy*.12,cP.z-g*1.2+vuelo*3);cam.lookAt(cL.x,cL.y,cL.z);const fv=32+g*4;if(Math.abs(cam.fov-fv)>.02){cam.fov=fv;cam.updateProjectionMatrix()}
+ /* cámara: en un viaje largo se aleja un poco y sube con el salto */
+ const o=mb?2:0;if(cx===null||NM.TEST){cx=1;cP.copy(CAM[o]);cL.copy(CAM[o+1])}const kc=1-Math.exp(-dt*3.2);cP.lerp(CAM[o],kc);cL.lerp(CAM[o+1],kc);const ds=cP.distanceTo(cL),ox=NM.has&&!NM.touch?NM.px:0;lz+=(ox-lz)*dt*3;const sg=arco*.34;
+ cam.position.set(cP.x+lz*2.4,cP.y+jy*.12+sg,cP.z-g*1.2+vuelo*4.5);cam.lookAt(cL.x,cL.y+sg*.86,cL.z);const fv=32+g*4;if(Math.abs(cam.fov-fv)>.02){cam.fov=fv;cam.updateProjectionMatrix()}
  encuadra(p);
- const D=ds+5+vuelo*3;S.fog.near=D*.9;S.fog.far=D*2.05;
+ const D=ds+5+vuelo*4.5;S.fog.near=D*.9;S.fog.far=D*2.05;
  /* el sol o la luna, siempre en el mismo sitio de la pantalla */
  cA.set(mb?.6:lerp(.82,.12,p/7),mb?lerp(.2,.08,p/7)-ss(6,7,p)*Math.min(.16,baja[7]*2.4)-Math.max(0,lerp(baja[k],baja[k+1],f)-.08)*(p<6?5.5:0):lerp(.42,.74,s(p/7*2.4)),.5).unproject(cam).sub(cam.position).normalize().multiplyScalar(60);disc.position.copy(cam.position).add(cA);disc.quaternion.copy(cam.quaternion);discN.copy(disc.position).project(cam);WU.noc.value=clamp(nn*1.1);disc.scale.setScalar((mb?1:1.5)*.72*60/45);stars.position.set(cam.position.x*.9,cam.position.y-4,cam.position.z-20);
  guinos(t,dt);if(draw){R.shadowMap.needsUpdate=NM.TEST||g>.02||air>.01||alza>.01||AN.length>0||(cuadro++&1)===0;if(!NM.TEST)mide(dt);pinta()}})).then(()=>carga.fin());
