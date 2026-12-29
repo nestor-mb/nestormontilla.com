@@ -76,9 +76,10 @@ const NM=(()=>{
   size();addEventListener('resize',size)};
 
  /* ---------- enlace propio de cada parada: /#investigacion ---------- */
+ const PARADAS=['Inicio','Trabajo','Dulcimelis','Histoguessr','SmartBench','Investigación','Tiempo libre','Contacto'];/* para la medición: iguales en los dos idiomas */
  const LEMAS=document.documentElement.lang==='en'?['','work','dulcimelis','histoguessr','smartbench','research','free-time','contact']:['','trabajo','dulcimelis','histoguessr','smartbench','investigacion','tiempo-libre','contacto'];
  const lema=()=>LEMAS.indexOf(location.hash.slice(1));
- o.enlace=k=>{const h=LEMAS[k];try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
+ o.enlace=k=>{/* cuenta como vista si te quedas un segundo; pasar de largo no */if(k)setTimeout(()=>{if(o.k===k&&window.umamiEvento)umamiEvento(`Parada ${k}: ${PARADAS[k]}`,1)},1000);const h=LEMAS[k];try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
  o.desdeEnlace=()=>{const i=lema();if(i>0)o.entra=i};
  addEventListener('hashchange',()=>{const i=lema();if(i>=0&&i!==o.k)o.to(i)});
 
