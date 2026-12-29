@@ -69,11 +69,21 @@ const NM=(()=>{
  /* ---------- arranque ---------- */
  o.init=(id,b)=>{N=b;o.N=b;o.id=id;caps=[...document.querySelectorAll('.cap')].map(e=>({e,a:+e.dataset.in,b:+e.dataset.out}));
   const bar=document.createElement('header');bar.className='nmb';
-  const en=document.documentElement.lang==='en';bar.innerHTML=`<div><a href="${en?'en':'index'}.html">Néstor Montilla</a></div><div><a class="min" href="${en?'summary':'resumen'}.html">${en?'Summary':'Resumen'}</a><a class="m0" href="${CV}" target="_blank" rel="noopener">CV</a><button id="nmh">${TR('Contacto')}</button><a id="nml" href="${en?'index':'en'}.html" lang="${en?'es':'en'}" aria-label="${en?'ES, leer en español':'EN, read in English'}">${en?'ES':'EN'}</a></div>`;
+  const en=document.documentElement.lang==='en';bar.innerHTML=`<div><a href="${en?'en':'index'}.html">Néstor Montilla</a></div><div><a class="m0" href="${CV}" target="_blank" rel="noopener">CV</a><button id="nmh">${TR('Contacto')}</button><a id="nml" href="${en?'index':'en'}.html" lang="${en?'es':'en'}" aria-label="${en?'ES, leer en español':'EN, read in English'}">${en?'ES':'EN'}</a></div>`;
   document.body.prepend(bar);$('nmh').onclick=()=>o.to(N);/* al cambiar de idioma, sigue en la misma parada */if($('nml'))$('nml').onclick=()=>{try{sessionStorage.setItem('galope-p',Math.round(o.p))}catch(_){}};
-  document.querySelectorAll('[data-links]').forEach(d=>{d.classList.add('lk');d.innerHTML=`<a href="mailto:${o.EMAIL}">${o.EMAIL}</a><button data-copy aria-label="${TR('Copiar el email')}" title="${TR('Copiar el email')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.6"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><a href="https://www.linkedin.com/in/nestormontillabarriel/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/nestor-mb" target="_blank" rel="noopener">GitHub</a><a href="${CV}" target="_blank" rel="noopener">CV</a>`});
+  document.querySelectorAll('[data-links]').forEach(d=>{d.classList.add('lk');d.innerHTML=`<a class="prim" href="mailto:${o.EMAIL}">${o.EMAIL}</a><button data-copy aria-label="${TR('Copiar el email')}" title="${TR('Copiar el email')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.6"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><i class="salto"></i><a href="https://www.linkedin.com/in/nestormontillabarriel/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/nestor-mb" target="_blank" rel="noopener">GitHub</a><a href="${CV}" target="_blank" rel="noopener">CV</a>`});
   document.addEventListener('click',e=>{if(e.target.closest('[data-copy]'))copia(o.EMAIL,TR('Email copiado.'));const g=e.target.closest('[data-go]');if(g)o.to(+g.dataset.go)});
   size();addEventListener('resize',size)};
+
+ /* ---------- enlace propio de cada parada: /#investigacion ---------- */
+ const LEMAS=document.documentElement.lang==='en'?['','work','dulcimelis','histoguessr','smartbench','research','free-time','contact']:['','trabajo','dulcimelis','histoguessr','smartbench','investigacion','tiempo-libre','contacto'];
+ const lema=()=>LEMAS.indexOf(location.hash.slice(1));
+ o.enlace=k=>{const h=LEMAS[k];try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
+ o.desdeEnlace=()=>{const i=lema();if(i>0)o.entra=i};
+ addEventListener('hashchange',()=>{const i=lema();if(i>=0&&i!==o.k)o.to(i)});
+
+ /* en el móvil, flechas que invitan a deslizar; se van en cuanto se avanza */
+ o.pista=()=>{const f=document.createElement('div');f.className='pista';f.setAttribute('aria-hidden','true');f.innerHTML='<svg viewBox="0 0 28 38"><path d="M4 14L14 4l10 10"/><path d="M4 25l10-10 10 10"/><path d="M4 36l10-10 10 10"/></svg>';document.body.append(f);return()=>f.classList.add('fuera')};
 
  /* ---------- botones de avance ---------- */
  o.mando=()=>{const m=document.createElement('div');m.className='man';m.innerHTML='<button data-s="-1" aria-label="'+TR('Parada anterior')+'"><svg viewBox="0 0 20 20"><path d="M4 13l6-6 6 6"/></svg></button><button data-s="1" aria-label="'+TR('Parada siguiente')+'"><svg viewBox="0 0 20 20"><path d="M4 7l6 6 6-6"/></svg></button>';document.body.append(m);m.onclick=e=>{const b=e.target.closest('[data-s]');if(b)o.paso(+b.dataset.s)}};

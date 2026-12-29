@@ -1,6 +1,6 @@
 # Néstor Montilla · Growth Manager
 
-> Growth Manager en Product Hackers. Antes dirigí la adquisición de Bit2Me. Desde 2016 vendo por internet la miel de mi familia.
+> Hago crecer productos digitales en Product Hackers. Antes dirigí la adquisición de Bit2Me. Desde 2016 vendo por internet la miel de mi familia.
 
 Soy Growth Manager en Product Hackers. Busco dónde se atasca la gente en un producto digital, ideo propuestas que lo solucionen y las analizo con tests A/B.
 
@@ -11,7 +11,7 @@ Soy Growth Manager en Product Hackers. Busco dónde se atasca la gente en un pro
 
 ## Trabajo
 
-Growth Manager en Product Hackers, con clientes como MAPFRE, PortAventura y Orange. Antes, en Bit2Me, empecé coordinando las redes sociales y acabé dirigiendo la adquisición. Anteriormente trabajé en Bitnovo.
+Growth Manager en Product Hackers, con clientes como MAPFRE, PortAventura y Orange. Previamente, coordiné la adquisición de Bit2Me, empresa líder en criptomonedas.
 
 **Product Hackers, ahora.** Busco dónde se atasca la gente en una web o en una app, ideo propuestas que lo solucionen y desarrollamos un test A/B para analizarlo. He trabajado en proyectos para MAPFRE, PortAventura, Orange y Naggura. También impartí un curso de n8n.
 
@@ -26,21 +26,17 @@ Growth Manager en Product Hackers, con clientes como MAPFRE, PortAventura y Oran
 
 ## Dulcimelis
 
-La miel de mi familia. Ellos llevan las abejas y yo la tienda online desde 2016.
+Ecommerce de venta de miel familiar desde 2016, con +3.000 clientes totales.
 
-+3.000 clientes totales. x3,5 los pedidos anuales: de 226 a 784.
+Los pedidos anuales se han multiplicado por 3,5: de 226 a 784.
 
-En 2021 conseguimos que Mugaritz, restaurante con dos estrellas Michelin, incorporara nuestro panal en uno de sus platos.
+En 2021 conseguimos que un restaurante con dos estrellas Michelin usara nuestro panal.
 
 **Punto de partida.** Una familia de Nules (Castellón) dedicada a la apicultura desde 1920, con más de 400 colmenas.
 
 **Mi trabajo.** La tienda online con WordPress y WooCommerce. El email marketing, la adquisición en Meta, TikTok y Google. Las mejoras de CRO.
 
-**Resultados.** Más de 600 pedidos al año.
-
-Un total de 3.200 pedidos.
-
-Multiplicamos los pedidos anuales x3,5 pasando de 226 a 784.
+**Resultados.** Multiplicamos los pedidos anuales x3,5 pasando de 226 a 784.
 
 +41% de facturación entre septiembre y diciembre de 2026 YoY.
 
@@ -66,7 +62,7 @@ Tripliqué las apariciones en Google en el último mes, de 2.501 a 7.393.
 
 ## SmartBench
 
-SaaS que compara webs con los mismos criterios y guarda una captura como evidencia. Trabajé durante un año, pero los avances en los LLM y harness lo dejaron obsoleto. Lo reciclé como una skill.
+Comparaba webs con los mismos criterios. Los nuevos modelos de IA lo dejaron obsoleto y hoy es una skill de código abierto.
 
 **El problema.** Cuando se pide a una IA que audite una web, suele dar consejos genéricos que servirían para cualquier otra.
 

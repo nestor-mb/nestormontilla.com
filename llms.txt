@@ -1,6 +1,6 @@
 # Néstor Montilla
 
-> Growth Manager at Product Hackers. Before that I led acquisition at Bit2Me. Since 2016 I have sold my family’s honey online. I’m a Growth Manager at Product Hackers. I look for the points where people get stuck in a digital product, come up with ways to fix them and analyse them with A/B tests.
+> I grow digital products at Product Hackers. Before that I led acquisition at Bit2Me. Since 2016 I have sold my family’s honey online. I’m a Growth Manager at Product Hackers. I look for the points where people get stuck in a digital product, come up with ways to fix them and analyse them with A/B tests.
 
 Contact: nestormontib@gmail.com. The site is in Spanish and English. The horse version needs WebGL; everything it says is also in the text versions below.
 
@@ -21,7 +21,7 @@ Contact: nestormontib@gmail.com. The site is in Spanish and English. The horse v
 - [Histoguessr](https://histoguessr.fun/): A game where you guess the year of each event. Free, with a daily challenge and more than 80 collections.
 - [The first 72 hours](https://github.com/nestor-mb/the-first-72-hours-of-cro): A preprint on 43 ASOS A/B tests. Conclusion: being ahead on day three indicates less than it seems.
 - [SmartBench](https://github.com/nestor-mb/ux-benchmark-skill): Compares websites against the same criteria and keeps a screenshot as evidence. Advances in LLMs made it obsolete. The code is open.
-- [Dulcimelis](https://dulcimelis.com/): The online shop for my family’s honey. More than 600 orders a year. In 2021, the restaurant Mugaritz put our honeycomb in one of its dishes.
+- [Dulcimelis](https://dulcimelis.com/): The online shop for my family’s honey. From 226 to 784 orders a year. In 2021, the restaurant Mugaritz put our honeycomb in one of its dishes.
 
 ## Elsewhere
 

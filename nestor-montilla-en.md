@@ -1,6 +1,6 @@
 # Néstor Montilla · Growth Manager
 
-> Growth Manager at Product Hackers. Before that I led acquisition at Bit2Me. Since 2016 I have sold my family’s honey online.
+> I grow digital products at Product Hackers. Before that I led acquisition at Bit2Me. Since 2016 I have sold my family’s honey online.
 
 I’m a Growth Manager at Product Hackers. I look for the points where people get stuck in a digital product, come up with ways to fix them and analyse them with A/B tests.
 
@@ -11,7 +11,7 @@ I’m a Growth Manager at Product Hackers. I look for the points where people ge
 
 ## Work
 
-Growth Manager at Product Hackers, with clients like MAPFRE, PortAventura and Orange. Before that, at Bit2Me, I started out coordinating social media and went on to lead acquisition. Previously I worked at Bitnovo.
+Growth Manager at Product Hackers, with clients like MAPFRE, PortAventura and Orange. Previously, I coordinated acquisition at Bit2Me, a leading cryptocurrency company.
 
 **Product Hackers, now.** I look for the points where people get stuck on a site or an app, come up with ways to fix them and we build an A/B test to analyse it. I’ve worked on projects for MAPFRE, PortAventura, Orange and Naggura. I also taught a course on n8n.
 
@@ -26,21 +26,17 @@ Growth Manager at Product Hackers, with clients like MAPFRE, PortAventura and Or
 
 ## Dulcimelis
 
-My family’s honey. They look after the bees and I’ve looked after the online shop since 2016.
+My family’s honey ecommerce since 2016, with 3,000+ customers in total.
 
-3,000+ customers in total. 3.5x yearly orders: from 226 to 784.
+Yearly orders have grown 3.5x: from 226 to 784.
 
-In 2021 we got Mugaritz, a restaurant with two Michelin stars, to put our honeycomb in one of its dishes.
+In 2021 we got a restaurant with two Michelin stars to use our honeycomb.
 
 **Starting point.** A family from Nules, on the Spanish coast, that has kept bees since 1920 and has more than 400 hives.
 
 **My work.** The online shop, on WordPress and WooCommerce. Email marketing, and acquisition on Meta, TikTok and Google. CRO improvements.
 
-**Results.** More than 600 orders a year.
-
-3,200 orders in total.
-
-We grew yearly orders 3.5x, from 226 to 784.
+**Results.** We grew yearly orders 3.5x, from 226 to 784.
 
 +41% revenue between September and December 2026, year on year.
 
@@ -66,7 +62,7 @@ I tripled Google impressions in the last month, from 2,501 to 7,393.
 
 ## SmartBench
 
-A SaaS that compares websites against the same criteria and keeps a screenshot as evidence. I worked on it for a year, but advances in LLMs and harnesses made it obsolete. I recycled it as a skill.
+It compared websites against the same criteria. New AI models made it obsolete, and today it’s an open-source skill.
 
 **The problem.** When you ask an AI to audit a website, it tends to give generic advice that would fit any other.
 
