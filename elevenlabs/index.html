@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin">
+<title>Three A/B tests for ElevenLabs, by Néstor Montilla</title>
+<link rel="icon" href="../icono.png">
+<link rel="preload" href="inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--bg:#fdfcfc;--sand:#f5f3f1;--line:#ebe8e4;--dim:#777169;--text:#5f5a53;--ring:0 0 0 .5px #0003,0 1px 1px #0000000a,0 2px 4px #0000000a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:80px}
+body{margin:0;background:var(--sand);color:#000;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.note{text-align:center;font-size:14px;padding:12px 16px;margin:0;max-width:none}
+.page{background:var(--bg);border-radius:20px 20px 0 0}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,2.6vw,32px)}
+header{position:sticky;top:0;z-index:5;background:#f5f3f1e6;backdrop-filter:blur(12px);border-radius:20px 20px 0 0}
+header .wrap{display:flex;align-items:center;gap:28px;min-height:68px}
+header strong{font:500 17px Inter,sans-serif;white-space:nowrap}header strong a{text-decoration:none}
+nav{display:flex;gap:22px;overflow-x:auto;font-size:14px;margin-right:auto;scrollbar-width:none}nav a{flex:none;text-decoration:none;padding-block:12px}nav a:hover{color:var(--dim)}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-family:Inter,sans-serif;font-weight:350}
+h1{font-size:clamp(34px,4.2vw,48px);line-height:1.09;letter-spacing:-.035em;max-width:22ch}h1 span,h2 span{color:var(--dim)}
+h2{font-size:clamp(29px,3vw,38px);line-height:1.15;letter-spacing:-.03em;max-width:25ch}
+h3{font-size:17px;line-height:1.4;font-weight:500}
+p{margin:0 0 12px;max-width:68ch}a{color:inherit;text-underline-offset:3px}ul{margin:0;padding-left:18px}li{margin-bottom:10px;max-width:62ch}
+.eye{font-size:14px;color:var(--dim);margin:0 0 14px}
+.top{background:var(--sand);position:relative;overflow:hidden;padding-block:clamp(36px,5vw,64px) clamp(40px,5vw,72px)}
+.lead{color:var(--text);max-width:56ch;margin:20px 0 32px;font-size:17px}
+.arc{position:absolute;left:50%;top:clamp(480px,52vw,720px);width:max(130vw,1300px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 30% 8%,#f7a35c 0,#d7462b 13%,transparent 30%),radial-gradient(circle at 66% 7%,#8fc4f5 0,#3b74c9 14%,transparent 32%),#1f2f5c;overflow:hidden}
+.arc::after{content:"";position:absolute;inset:0 0 50%;opacity:.5;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top .wrap{position:relative;z-index:1}
+section:not(.top){border-top:1px solid var(--line)}
+section:not(.top)>.wrap{padding-block:clamp(48px,6.5vw,92px)}
+@media(min-width:1240px){section:not(.top)>.wrap{border-inline:1px solid var(--line)}}
+.mid{text-align:center;margin-bottom:32px}.mid h2,.mid p{margin-inline:auto}.mid>p:last-child{color:var(--text);margin-top:16px;margin-bottom:0}
+.bar{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;justify-content:center;margin-bottom:16px}.top .bar{justify-content:flex-start}
+.seg{display:inline-flex;background:#fff;border-radius:99px;box-shadow:var(--ring);padding:3px}
+.seg button{border:0;background:none;color:var(--dim);font:400 15px Inter,sans-serif;min-height:44px;padding:0 17px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
+button:focus-visible,a:focus-visible,input:focus-visible,pre:focus-visible{outline:2px solid #2f6fd6;outline-offset:2px}
+.bar output{font-size:14px;color:var(--dim)}
+.shot{display:block;width:100%;border:0;padding:8px;background:#fff;cursor:pointer;border-radius:22px;box-shadow:var(--ring),0 30px 60px -30px #0005}
+.shot img{display:block;width:100%;height:auto;border-radius:15px;border:1px solid var(--line)}.shot.mobile{max-width:390px;margin-inline:auto}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.why>div{background:var(--sand);border-radius:20px;padding:24px}.top .why>div{background:#fff;box-shadow:var(--ring)}
+.why p{margin:8px 0 0;font-size:15px;color:var(--text)}
+.plan{margin:36px 0 0;border-top:1px solid var(--line)}
+.plan div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:4px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.plan dt{font-weight:500}.plan dd{margin:0;max-width:70ch;color:var(--text)}
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cols>*{background:var(--sand);border-radius:20px;padding:26px}.cols h3{margin-bottom:12px}.cols ul,.cols li{color:var(--text);font-size:15px}.cols ul{padding-left:18px}ul.box{padding:26px 26px 16px 42px}.cols strong{color:#000;font-weight:500}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.steps div{background:var(--sand);border-radius:20px;padding:24px}.steps strong{font-weight:500;display:block;margin-bottom:14px}
+.steps ol{display:flex;flex-wrap:wrap;gap:7px;list-style:none;margin:0;padding:0}.steps li{margin:0;padding:8px 14px;border-radius:99px;background:#fff;box-shadow:var(--ring);font-size:14px}.steps li:last-child{background:#000;color:#fff}
+.tool{background:#fff;border-radius:20px;box-shadow:var(--ring);padding:26px;margin-top:12px}.tool h3{margin-bottom:14px}
+.calc{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:20px;align-items:end}
+label{font-size:14px;color:var(--text)}input{display:block;width:100%;margin-top:6px;height:48px;padding:0 14px;font:16px Inter,sans-serif;border:1px solid #d9d5cf;border-radius:12px;background:#fff;color:#000}
+#out{font:350 clamp(25px,3vw,34px)/1.2 Inter,sans-serif;letter-spacing:-.03em;margin:26px 0 8px;max-width:none}
+.small{font-size:14px;color:var(--dim)}
+.go{display:inline-flex;align-items:center;border:0;border-radius:99px;background:#000;color:#fff;font:400 15px Inter,sans-serif;min-height:44px;padding:0 20px;cursor:pointer;text-decoration:none;white-space:nowrap}.go:hover{background:#3b3835}.go.alt{background:#fff;color:#000;box-shadow:var(--ring)}
+pre{overflow:auto;max-height:360px;margin:20px 0 0;padding:22px;border-radius:20px;background:var(--sand);color:#2b2825;font-size:13px;line-height:1.55;text-align:left}
+code{background:var(--sand);border-radius:6px;padding:2px 6px;font-size:.9em}
+footer{border-top:1px solid var(--line);background:var(--sand);padding-block:48px}footer p{color:var(--text);font-size:15px;max-width:80ch}.links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0}
+@media(max-width:860px){.arc{top:690px;height:3000px;aspect-ratio:auto;border-radius:650px 650px 0 0;background:linear-gradient(100deg,#d7462b 38%,#3b74c9 62%)}.bar output{width:100%}.mid~* .bar output,.exp:not(.top) .bar output{text-align:center}header nav{display:none}header .wrap{justify-content:space-between}.why,.cols,.steps{grid-template-columns:minmax(0,1fr)}.calc{grid-template-columns:repeat(2,minmax(0,1fr))}.plan div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.seg button{padding:0 14px}.tool{padding:20px}}
+</style></head><body>
+<p class="note">Independent work by Néstor Montilla, not affiliated with ElevenLabs</p>
+<div class="page">
+<header><div class="wrap"><strong><a href="https://nestormontilla.com/en.html">Néstor Montilla</a></strong>
+<nav aria-label="Sections"><a href="#hero">Hero demo</a><a href="#signup">Sign-up</a><a href="#pricing">Pricing</a><a href="#order">Order</a><a href="#fixes">Quick fixes</a><a href="#code">Code</a></nav>
+<a class="go" href="../cv-nestor-montilla-en.pdf">See my CV</a></div></header>
+<section class="top exp" id="hero"><div class="arc" aria-hidden="true"></div><div class="wrap">
+ <p class="eye">Website audit and experiments, December 2026</p><h1>Three A/B tests for elevenlabs.io, <span>with variant B already built</span></h1>
+<p class="lead">I audited your text to speech page, sign-up and pricing as a new visitor. Then I coded each variant on top of your live pages, in my own browser.</p>
+ <div data-cmp="hero"></div>
+ <div class="why">
+  <div><h3>What I saw</h3><p>A great demo that needs no account sits behind a card. The main button asks a first-time visitor to log in.</p></div>
+  <div><h3>What changes in B</h3><p>The same demo starts in the hero, with text already written. Google login stays, as a link for people who have an account.</p></div>
+  <div><h3>Why it should win</h3><p>The voice is your best argument. Hearing it before the sign-up request gives people a reason to accept.</p></div>
+ </div>
+</div></section>
+
+<section><div class="wrap">
+ <div class="mid"><p class="eye">Test 1, hero demo</p><h2>Three clicks to the first voice <span>become one</span></h2></div>
+ <div class="steps">
+  <div><strong>A, today</strong><ol><li>Open the card</li><li>Pick or write a text</li><li>Generate</li><li>Voice plays</li></ol></div>
+  <div><strong>B, variant</strong><ol><li>Generate</li><li>Voice plays</li></ol></div>
+ </div>
+ <dl class="plan">
+  <div><dt>Hypothesis</dt><dd>If new visitors can generate speech from the hero, more of them will create an account, because they judge the product before being asked to commit.</dd></div>
+  <div><dt>Primary metric</dt><dd>Completed sign-ups per new visitor. Generations will rise almost by design, so they only serve to explain the result.</dd></div>
+  <div><dt>Guardrails</dt><dd>Google sign-ins from returning users, paid starts within 14 days, anonymous generation cost per sign-up, and page speed.</dd></div>
+  <div><dt>How B could lose</dt><dd>The free taste may be enough for casual visitors. The composer also takes space from the document reader card, which could matter more than it seems.</dd></div>
+  <div><dt>Ship it if</dt><dd>Sign-ups rise and paid starts hold. If generations rise and sign-ups don't, the problem is the next step, which is the second test.</dd></div>
+ </dl>
+</div></section>
+
+<section class="exp" id="signup"><div class="wrap">
+ <div class="mid"><p class="eye">Test 2, sign-up</p><h2>Ask people to keep their voiceover, <span>not to fill in details</span></h2><p>After generating a clip, the visitor clicks “Sign up”. This is the moment of highest intent on the page.</p></div>
+ <div data-cmp="signup"></div>
+ <div class="why">
+  <div><h3>What I saw</h3><p>The form blurs out the clip the visitor has just made. The copy says “Create an account” and “Fill out your details below”.</p></div>
+  <div><h3>What changes in B</h3><p>The clip moves into the form, with its text, voice and length. The headline says what the account is for. The fields are untouched.</p></div>
+  <div><h3>Why it should win</h3><p>People value what they have made. The form now protects that work instead of interrupting it.</p></div>
+ </div>
+ <dl class="plan">
+  <div><dt>Hypothesis</dt><dd>If the form shows the clip and promises to keep it, more visitors who generated speech will finish signing up.</dd></div>
+  <div><dt>Primary metric</dt><dd>Completed sign-ups per visitor who opens the form after generating a clip.</dd></div>
+  <div><dt>Guardrails</dt><dd>First generation inside the product within 24 hours, duplicate accounts, and form errors on mobile.</dd></div>
+  <div><dt>Needed first</dt><dd>The clip must really be waiting in the new account. I couldn't check whether it is today, because I didn't create one. Without that link the promise is false and the test shouldn't run.</dd></div>
+  <div><dt>How B could lose</dt><dd>On small phones the clip pushes the submit button down. If completion drops only there, shorten the clip card before discarding the idea.</dd></div>
+ </dl>
+</div></section>
+
+<section class="exp" id="pricing"><div class="wrap">
+ <div class="mid"><p class="eye">Test 3, pricing</p><h2>Sell minutes of speech, <span>not credits</span></h2><p>A buyer thinks “I need to narrate a 20-minute video, and I'll publish it”. The plan cards answer with “30k credits”.</p></div>
+ <div data-cmp="pricing"></div>
+ <div class="why">
+  <div><h3>What I saw</h3><p>On desktop, credits appear 1,140 px down and included minutes at 4,055 px. The Free plan doesn't say on its card that commercial use is excluded.</p></div>
+  <div><h3>What changes in B</h3><p>Two lines under each button: monthly speech and usage rights. Both come from your own comparison table and fill space that was empty.</p></div>
+  <div><h3>Why it should win</h3><p>Visitors can match a plan to a project without converting units, and see the main reason to pay at the moment of choosing.</p></div>
+ </div>
+ <dl class="plan">
+  <div><dt>Hypothesis</dt><dd>If each plan states minutes and commercial rights beside its button, more visitors will start a paid plan, because they can tell which one fits.</dd></div>
+  <div><dt>Primary metric</dt><dd>Paid checkouts per pricing visitor.</dd></div>
+  <div><dt>Guardrails</dt><dd>Revenue per visitor, the split between Starter and Creator, refunds, and support contacts about credits.</dd></div>
+  <div><dt>How B could lose</dt><dd>Clear minutes may send people to a cheaper plan. Starter gives about 30 minutes, which is plenty for many. More checkouts with less revenue is a loss.</dd></div>
+  <div><dt>Watch out for</dt><dd>Credits also pay for music, sound effects and dubbing. The line says “of speech” so it doesn't promise the same for everything.</dd></div>
+ </dl>
+</div></section>
+
+<section id="order"><div class="wrap">
+ <div class="mid"><p class="eye">Order and sample size</p><h2>Run the hero first, <span>then the form it feeds</span></h2></div>
+ <div class="cols">
+  <div><h3>Order</h3><ul><li><strong>Hero.</strong> It reuses a demo you already have, and most visitors see it.</li><li><strong>Sign-up.</strong> A winning hero sends it more traffic, so it reaches its sample sooner.</li><li><strong>Pricing.</strong> It is independent, so it can run at the same time.</li></ul></div>
+  <div><h3>Before launch</h3><ul><li>Replace my assumed rates below with yours. I have no access to your data.</li><li>Fix the sample and the end date in advance, and run full weeks.</li><li>Check the traffic split daily, and read the result once.</li><li>Look at mobile and desktop separately, as a check and not as extra chances to win.</li></ul></div>
+ </div>
+ <div class="tool"><h3>Sample size calculator</h3>
+ <div class="seg" id="pre" role="group" aria-label="Load a test"></div>
+ <div class="calc">
+  <label for="base">Current rate, %<input id="base" type="number" min="0.1" max="95" step="0.1"></label>
+  <label for="lift">Smallest lift worth finding, %<input id="lift" type="number" min="1" max="100" step="1"></label>
+  <label for="week">Eligible visitors a week<input id="week" type="number" min="100" step="1000"></label>
+  <label for="share">Traffic in the test, %<input id="share" type="number" min="1" max="100" step="1"></label>
+ </div>
+ <p id="out" role="status"></p>
+ <p class="small">All starting values are my assumptions, not ElevenLabs data. Two variants, two-sided test, 95% confidence, 80% power. The lift is relative.</p></div>
+</div></section>
+
+<section id="fixes"><div class="wrap">
+ <div class="mid"><p class="eye">Quick fixes</p><h2>Six things I would fix <span>without a test</span></h2></div>
+ <div class="cols">
+  <ul class="box">
+   <li><strong>“Sign up” opens a login.</strong> After a generation, the sign-up links work with a normal click. Opened in a new tab, they lead to “Welcome back”, with no visible sign-up form.</li>
+   <li><strong>The first button says “Log in”.</strong> New visitors who use it need an account, not a login. “Continue with Google” suits both.</li>
+   <li><strong>Voice counts disagree.</strong> The mobile page shows “25,000+” and “10,000+” voices within one screen of each other.</li>
+  </ul>
+  <ul class="box">
+   <li><strong>Language counts lack context.</strong> The page says 70+ and 90+ languages. If that depends on the model, name the model.</li>
+   <li><strong>The language prompt hides the demo.</strong> In Spain it covers the card that opens it, on a laptop screen.</li>
+   <li><strong>The voice chat button covers plan details.</strong> On a phone it sits over the feature list in pricing.</li>
+  </ul>
+ </div>
+ <div class="tool"><h3>Ideas I discarded</h3><p style="margin:0;color:var(--text)">A new home headline, because one page serves too many audiences to learn much from it. More urgency on pricing, because the offer already has an end date. Fewer form fields, because it would blur what the clip test teaches.</p></div>
+</div></section>
+
+<section id="code"><div class="wrap">
+ <div class="mid"><p class="eye">Code</p><h2>Try the variants <span>on your own page</span></h2><p>Open the page, paste this file in the browser console and call <code>hero()</code>, <code>signup()</code> or <code>pricing()</code>. It changes nothing on your servers, and a reload brings A back. The hero uses your real demo, so it generates real speech.</p></div>
+ <div class="bar"><button class="go" id="copy">Copy the code</button><span id="said" role="status" class="small"></span></div>
+ <pre id="src" tabindex="0" aria-label="Source of variants.js">Loading the code…</pre>
+ <p class="small" style="margin-top:12px">These are prototypes to discuss and usability test. In production each one would be a component behind your experiment flag, rendered on the server so the page doesn't flicker.</p>
+</div></section>
+
+<footer><div class="wrap"><h2>Néstor Montilla, <span>growth manager</span></h2>
+<div class="links"><a class="go" href="../cv-nestor-montilla-en.pdf">See my CV</a><a class="go alt" href="https://nestormontilla.com/video-ads-claude-elevenlabs.html">97 ads with ElevenLabs voices</a><a class="go alt" href="https://www.linkedin.com/in/nestormontillabarriel/">LinkedIn</a></div>
+<p>I work in conversion and experimentation. I built this with Claude as a coding partner.</p>
+<p>This is independent work, not affiliated with ElevenLabs. The page borrows the look of your site on purpose, with open fonts and no logo of yours outside the screenshots. Those show elevenlabs.io on 26 December 2026, logged out, from Spain, at 1440 × 900 and 375 × 812. Every B image is your live page with my code running on it. You may already be testing some of this, and what I saw could be one variant.</p></div></footer></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),phone=innerWidth<700;
+const text={
+ hero:{a:'The page today. The demo opens from the card on the right.',b:'The variant, running on the live page.',alt:['Text to speech page with a Log in with Google button under the headline and two cards below','Same page with a text box, three sample chips and a Generate speech button under the headline']},
+ signup:{a:'The form today, after generating a clip.',b:'The variant, with the clip just generated on the live page.',alt:['Create an account form over a blurred background','Form titled Keep this voiceover, showing the clip text, a waveform and Adam, 0:06']},
+ pricing:{a:'The page today. Credits are further down.',b:'The variant, with minutes and usage rights under each button.',alt:['Pricing cards for Free, Starter, Creator and Pro with buttons and feature lists','Same cards with monthly minutes of speech and usage rights under each button']}};
+const cmp={};
+document.querySelectorAll('[data-cmp]').forEach(box=>{
+ const k=box.dataset.cmp,s=cmp[k]={v:'b',d:phone?'mobile':'desktop'};
+ const seg=(n,l,o)=>`<div class="seg" role="group" aria-label="${l}">${o.map(([v,t])=>`<button data-${n}="${v}">${t}</button>`).join('')}</div>`;
+ box.innerHTML=`<div class="bar">${seg('v','Variant',[['a','A, today'],['b','B, variant']])}${seg('d','Screen',[['desktop','Desktop'],['mobile','Mobile']])}<output></output></div><button class="shot"><img></button>`;
+ const img=box.querySelector('img'),shot=box.querySelector('.shot');
+ s.draw=()=>{
+  box.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===s.v));
+  box.querySelectorAll('[data-d]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.d===s.d));
+  const m=s.d==='mobile';img.width=m?414:1280;img.height=m?897:(k==='signup'?800:809);
+  img.src=`img/${k}-${s.v}-${s.d}.jpg`;img.alt=text[k].alt[+(s.v==='b')];
+  shot.className='shot '+s.d;shot.setAttribute('aria-label',`Variant ${s.v.toUpperCase()}: ${img.alt}. Click to switch variant`);
+  box.querySelector('output').textContent=text[k][s.v];
+  new Image().src=`img/${k}-${s.v==='a'?'b':'a'}-${s.d}.jpg`;
+ };
+ box.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.v)s.v=b.dataset.v;else if(b.dataset.d)s.d=b.dataset.d;else s.v=s.v==='a'?'b':'a';s.draw()};
+ s.draw();
+});
+const ids=['base','lift','week','share'],pre={Hero:[5,8,100000,100],'Sign-up':[30,5,10000,100],Pricing:[3,10,50000,100]};
+const calc=()=>{
+ const [b,l,w,s]=ids.map(i=>+$(i).value),p=b/100,q=p*(1+l/100);
+ if(!(p>0&&l>0&&w>0&&s>0&&s<=100&&q<1)){$('out').textContent='Enter a rate, a lift and traffic above zero.';return}
+ const n=Math.ceil(7.8489*(p*(1-p)+q*(1-q))/(q-p)**2),k=Math.max(1,Math.ceil(2*n/(w*s/100)));
+ $('out').textContent=`${n.toLocaleString('en')} visitors per variant, about ${k.toLocaleString('en')} ${k===1?'week':'weeks'}`;
+};
+const load=v=>{ids.forEach((id,i)=>$(id).value=v[i]);calc();mark()};
+const mark=()=>$('pre').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',pre[b.textContent].every((x,i)=>x===+$(ids[i]).value)));
+$('pre').innerHTML=Object.keys(pre).map(k=>`<button>${k}</button>`).join('');
+$('pre').onclick=e=>{const v=pre[e.target.textContent];if(v)load(v)};
+ids.forEach(i=>$(i).oninput=()=>{calc();mark()});
+load(pre.Hero);
+fetch('variants.js').then(r=>r.ok?r.text():Promise.reject()).then(t=>$('src').textContent=t).catch(()=>$('src').textContent='The code could not load. Reload the page to try again.');
+$('copy').onclick=()=>navigator.clipboard.writeText($('src').textContent).then(()=>$('said').textContent='Copied.',()=>{getSelection().selectAllChildren($('src'));$('said').textContent='Selected. Press Ctrl or Cmd + C.'});
+}
+</script></body></html>
