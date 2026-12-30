@@ -9,12 +9,14 @@ Contact: nestormontib@gmail.com. The site is in Spanish and English. The horse v
 - [Full text](https://nestormontilla.com/nestor-montilla-en.md): every stop, every detail card and every easter egg
 - [Short CV](https://nestormontilla.com/summary.html): work, projects and contact
 - [Horse version](https://nestormontilla.com/en.html): the interactive site
+- [How to make video ads with Claude and ElevenLabs](https://nestormontilla.com/video-ads-claude-elevenlabs.html): How I made 97 video ads in eight days for €0.84 each, step by step, with prompts, costs and a free Claude skill.
 
 ## Español
 
 - [Texto completo](https://nestormontilla.com/nestor-montilla.md): todas las paradas, fichas y guiños
 - [CV resumido](https://nestormontilla.com/resumen.html): trabajo, proyectos y contacto
 - [Versión a caballo](https://nestormontilla.com/): la web interactiva
+- [Cómo hacer anuncios en vídeo con Claude y ElevenLabs](https://nestormontilla.com/anuncios-video-claude-elevenlabs.html): Así hice 97 anuncios en vídeo en ocho días, a 0,84 € cada uno. Paso a paso, con prompts, costes y un skill gratuito.
 
 ## Projects
 
