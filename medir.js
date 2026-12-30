@@ -5,4 +5,4 @@
  if(t)t.addEventListener('load',suelta);addEventListener('load',suelta);
  /* en captura: las fichas no dejan pasar sus clics */
  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href],[data-copy]');if(!a)return;const h=a.getAttribute('href')||'';
-  if(a.matches('[data-copy]'))umamiEvento('Email: copiar');else if(h.startsWith('mailto:'))umamiEvento('Email: escribir');else if(h.startsWith('https://drive.google.com/'))umamiEvento('CV: abrir')},true)})();
+  if(a.matches('[data-copy]'))umamiEvento('Email: copiar');else if(h.startsWith('mailto:'))umamiEvento('Email: escribir');else if(h.includes('/cv-nestor-montilla'))umamiEvento('CV: abrir')},true)})();

@@ -3,7 +3,7 @@ const TR=s=>window.IDI&&IDI[s]||s;
 const $=i=>document.getElementById(i),clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,
  ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),TAU=Math.PI*2;
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const CV='https://drive.google.com/file/d/1dO7YcsdXtyZ3pSWDPKbExpQCjaUG7JkZ/view';
+const CV=`https://nestormontilla.com/cv-nestor-montilla${document.documentElement.lang==='en'?'-en':''}.pdf`;
 
 const NM=(()=>{
  const TEST=/[?&]test/.test(location.search),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;

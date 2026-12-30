@@ -5,7 +5,7 @@
 I’m a Growth Manager at Product Hackers. I look for the points where people get stuck in a digital product, come up with ways to fix them and analyse them with A/B tests.
 
 - Email: nestormontib@gmail.com
-- CV: https://drive.google.com/file/d/1dO7YcsdXtyZ3pSWDPKbExpQCjaUG7JkZ/view
+- CV: https://nestormontilla.com/cv-nestor-montilla-en.pdf
 - LinkedIn: https://www.linkedin.com/in/nestormontillabarriel/
 - GitHub: https://github.com/nestor-mb
 
@@ -15,13 +15,17 @@ Growth Manager at Product Hackers, with clients like MAPFRE, PortAventura and Or
 
 **Product Hackers, now.** I look for the points where people get stuck on a site or an app, come up with ways to fix them and we build an A/B test to analyse it. I’ve worked on projects for MAPFRE, PortAventura, Orange and Naggura. I also taught a course on n8n.
 
+**Case: an online purchase.** People buying on the site did not clearly see the advantages of doing it there, such as the discount on extras. I planned the experiments. Showing that saving during checkout increased purchases by 8.92% against the control group. In another test, adding more information to the product page raised purchase conversion by 12.74%.
+
+**Case: an online quote.** Some of the users who started a quote never reached the price. I took part in the analysis and the proposal: a shorter flow with only the most popular options. In 2025, the share of users who reached the price rose by 19.3% in the month analysed, compared with previous periods. It was not an A/B test, so this is an observed impact.
+
 **Bit2Me, before that.** I joined in 2020 coordinating social media and design. Then I moved to product marketing and worked on taking Bit2Me Earn and Bit2Me Nodes to market. By 2023 I was Head of Acquisition, coordinating the team: ads, affiliates, influencers and referrals.
 
 **Bitnovo, 2019 and 2020.** Social media and email marketing.
 
 **Education.** Advertising and PR at Universitat Jaume I. I speak Spanish, English and Catalan.
 
-- [See my CV](https://drive.google.com/file/d/1dO7YcsdXtyZ3pSWDPKbExpQCjaUG7JkZ/view)
+- [See my CV](https://nestormontilla.com/cv-nestor-montilla-en.pdf)
 - [LinkedIn](https://www.linkedin.com/in/nestormontillabarriel/)
 
 ## Dulcimelis
