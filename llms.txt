@@ -9,7 +9,6 @@ Contact: nestormontib@gmail.com. The site is in Spanish and English. The horse v
 - [Full text](https://nestormontilla.com/nestor-montilla-en.md): every stop, every detail card and every easter egg
 - [Short CV](https://nestormontilla.com/summary.html): work, projects and contact
 - [Horse version](https://nestormontilla.com/en.html): the interactive site
-- [How to make video ads with Claude and ElevenLabs](https://nestormontilla.com/video-ads-claude-elevenlabs.html): How I made 97 video ads in eight days for €0.84 each, step by step, with prompts, costs and a free Claude skill.
 
 ## Español
 
@@ -23,6 +22,7 @@ Contact: nestormontib@gmail.com. The site is in Spanish and English. The horse v
 - [Histoguessr](https://histoguessr.fun/): A game where you guess the year of each event. Free, with a daily challenge and more than 80 collections.
 - [The first 72 hours](https://github.com/nestor-mb/the-first-72-hours-of-cro): A preprint on 43 ASOS A/B tests. Conclusion: being ahead on day three indicates less than it seems.
 - [SmartBench](https://github.com/nestor-mb/ux-benchmark-skill): Compares websites against the same criteria and keeps a screenshot as evidence. Advances in LLMs made it obsolete. The code is open.
+- [100+ honey ads with Claude + ElevenLabs](https://nestormontilla.com/video-ads-claude-elevenlabs.html): How I made 97 video ads in eight days for €0.84 each. Step by step, with prompts and costs.
 - [Dulcimelis](https://dulcimelis.com/): The online shop for my family’s honey. From 226 to 784 orders a year. In 2021, the restaurant Mugaritz put our honeycomb in one of its dishes.
 
 ## Elsewhere
