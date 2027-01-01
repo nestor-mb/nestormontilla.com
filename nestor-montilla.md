@@ -21,7 +21,7 @@ Analizo el comportamiento de los usuarios en webs y aplicaciones, identifico los
 
 **Caso: un presupuesto online.** Parte de los usuarios que empezaban a calcular un presupuesto no llegaba a ver el precio. Participé en el análisis y en la propuesta: un proceso más corto, solo con las opciones más populares. En 2025, la proporción de usuarios que llegan al precio aumentó un 19,3 % en el mes analizado respecto a periodos anteriores. No fue un test A/B, así que es un impacto observado.
 
-**Bit2Me, antes.** Plataforma de criptomonedas líder en España, con más de un millón de usuarios.
+**Bit2Me, antes.** Plataforma de criptomonedas [líder en España](https://elreferente.es/startups/bit2me-cumple-10-anos-consolidada-como-lider-cripto-en-espana-con-12-millones-de-usuarios-7-500-empresas-350-criptomonedas-listadas-y-un-crecimiento-historico/), con más de un millón de usuarios.
 
 Como Head of Acquisition, desde 2023, coordiné al equipo y los canales de captación: anuncios, afiliación, influencers y referidos. Antes, en producto, preparé la salida al mercado de Bit2Me Earn y Bit2Me Nodes. Entré en 2020 coordinando redes y diseño.
 

@@ -21,7 +21,7 @@ I analyse how users behave on websites and apps, identify friction points, form 
 
 **Case: an online quote.** Some of the users who started a quote never reached the price. I took part in the analysis and the proposal: a shorter flow with only the most popular options. In 2025, the share of users who reached the price rose by 19.3% in the month analysed, compared with previous periods. It was not an A/B test, so this is an observed impact.
 
-**Bit2Me, before that.** Spain’s leading crypto platform, with over one million users.
+**Bit2Me, before that.** [Spain’s leading crypto platform](https://elreferente.es/startups/bit2me-cumple-10-anos-consolidada-como-lider-cripto-en-espana-con-12-millones-de-usuarios-7-500-empresas-350-criptomonedas-listadas-y-un-crecimiento-historico/), with over one million users.
 
 As Head of Acquisition, from 2023, I coordinated the team and the acquisition channels: ads, affiliates, influencers and referrals. Before that, in product marketing, I worked on taking Bit2Me Earn and Bit2Me Nodes to market. I joined in 2020 coordinating social media and design.
 
