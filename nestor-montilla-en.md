@@ -1,4 +1,4 @@
-# Néstor Montilla · Growth Manager
+# Néstor Montilla · Growth Manager, Product & AI
 
 > I grow digital products at Product Hackers. Before that I led acquisition at Bit2Me. Since 2016 I have sold my family’s honey online.
 
@@ -51,7 +51,7 @@ In 2021 our orange blossom honeycomb ended up with a sea urchin on top, in a [di
 
 ## Histoguessr
 
-A free browser game where you guess the year of historical events. It has more than 13,000 questions, in Spanish and English.
+A free browser game I built from scratch with Codex and Claude. You guess the year of historical events. It has more than 13,000 questions, in Spanish and English.
 
 In three months, clicks from Google have grown 10x: from 39 to 398 every 28 days.
 
@@ -114,7 +114,7 @@ I’m very into art and graphic design, poetry and rap.
 
 ## Shall we talk?
 
-Write to me if you’re building something, if your product isn’t growing the way it should, or if you have a challenge for me.
+I’m most interested in projects that combine product, experimentation and AI. Write to me if you’re building something or if your product isn’t growing the way it should.
 
 ## Easter eggs in the scene
 

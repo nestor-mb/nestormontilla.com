@@ -1,4 +1,4 @@
-# Néstor Montilla · Growth Manager
+# Néstor Montilla · Growth Manager, producto e IA
 
 > Hago crecer productos digitales en Product Hackers. Antes dirigí la adquisición de Bit2Me. Desde 2016 vendo por internet la miel de mi familia.
 
@@ -51,7 +51,7 @@ En 2021 nuestro panal de azahar acabó con un erizo de mar encima, en un [plato 
 
 ## Histoguessr
 
-Juego web gratuito que consiste en adivinar el año de acontecimientos históricos. Tiene más de 13.000 preguntas, en español e inglés.
+Juego web gratuito que he creado desde cero con Codex y Claude. Consiste en adivinar el año de acontecimientos históricos. Tiene más de 13.000 preguntas, en español e inglés.
 
 En tres meses, los clics desde Google se han multiplicado por 10: de 39 a 398 cada 28 días.
 
@@ -114,7 +114,7 @@ Me gusta mucho el arte y el diseño gráfico, la poesía y el rap.
 
 ## ¿Hablamos?
 
-Escríbeme si estás montando algo, si tu producto no crece como debería o si quieres proponerme un reto.
+Me interesan sobre todo los proyectos que unen producto, experimentación e IA. Escríbeme si estás montando algo o si tu producto no crece como debería.
 
 ## Guiños de la escena
 
