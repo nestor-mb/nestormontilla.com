@@ -48,3 +48,5 @@ button{font:inherit;color:inherit;cursor:pointer}
 .lk a,.lk button{position:relative}.lk a:after,.lk button:after{content:'';position:absolute;inset:-9px -5px}
 .vo{position:fixed;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.pista svg,.pista path{animation:none}*,*:before,*:after{transition-duration:.01s!important;animation-duration:.01s!important}}
+/* enlaces que salen de la web */
+.ext{display:inline-block;width:.7em;height:.7em;margin-left:.34em;vertical-align:.02em;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}

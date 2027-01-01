@@ -3,7 +3,8 @@ const TR=s=>window.IDI&&IDI[s]||s;
 const $=i=>document.getElementById(i),clamp=(v,a=0,b=1)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t,
  ss=(a,b,x)=>{x=clamp((x-a)/(b-a));return x*x*(3-2*x)},rnd=(a=1,b)=>b===undefined?Math.random()*a:a+Math.random()*(b-a),TAU=Math.PI*2;
 const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-const CV=`https://nestormontilla.com/cv-nestor-montilla${document.documentElement.lang==='en'?'-en':''}.pdf`;
+/* el CV de la web es el resumido; dentro está el botón al PDF */const INGLES=document.documentElement.lang==='en',CV=INGLES?'summary.html':'resumen.html';
+/* icono de «sale de la web», igual que en las páginas */const EXT=`<svg class="ext" viewBox="0 0 12 12" aria-hidden="true"><path d="M5 2H2v8h8V7M7.2 1.4h3.4v3.4M10.4 1.6 5.6 6.4"/></svg><span class="vo"> ${INGLES?'(opens in a new tab)':'(se abre en otra pestaña)'}</span>`;
 
 const NM=(()=>{
  const TEST=/[?&]test/.test(location.search),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -69,16 +70,16 @@ const NM=(()=>{
  /* ---------- arranque ---------- */
  o.init=(id,b)=>{N=b;o.N=b;o.id=id;caps=[...document.querySelectorAll('.cap')].map(e=>({e,a:+e.dataset.in,b:+e.dataset.out}));
   const bar=document.createElement('header');bar.className='nmb';
-  const en=document.documentElement.lang==='en';bar.innerHTML=`<div><a href="${en?'en':'index'}.html">Néstor Montilla</a></div><div><a class="m0" href="${CV}" target="_blank" rel="noopener">CV</a><button id="nmh">${TR('Contacto')}</button><a id="nml" href="${en?'index':'en'}.html" lang="${en?'es':'en'}" aria-label="${en?'ES, leer en español':'EN, read in English'}">${en?'ES':'EN'}</a></div>`;
+  const en=INGLES;bar.innerHTML=`<div><a href="${en?'./':'es.html'}">Néstor Montilla</a></div><div><a class="m0" href="${CV}">CV</a><button id="nmh">${TR('Contacto')}</button><a id="nml" href="${en?'es.html':'./'}" lang="${en?'es':'en'}" aria-label="${en?'ES, leer en español':'EN, read in English'}">${en?'ES':'EN'}</a></div>`;
   document.body.prepend(bar);$('nmh').onclick=()=>o.to(N);/* al cambiar de idioma, sigue en la misma parada */if($('nml'))$('nml').onclick=()=>{try{sessionStorage.setItem('galope-p',Math.round(o.p))}catch(_){}};
-  document.querySelectorAll('[data-links]').forEach(d=>{d.classList.add('lk');d.innerHTML=`<a class="prim" href="mailto:${o.EMAIL}">${o.EMAIL}</a><button data-copy aria-label="${TR('Copiar el email')}" title="${TR('Copiar el email')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.6"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><i class="salto"></i><a href="https://www.linkedin.com/in/nestormontillabarriel/" target="_blank" rel="noopener">LinkedIn</a><a href="https://github.com/nestor-mb" target="_blank" rel="noopener">GitHub</a><a href="${CV}" target="_blank" rel="noopener">CV</a>`});
+  document.querySelectorAll('[data-links]').forEach(d=>{d.classList.add('lk');d.innerHTML=`<a class="prim" href="mailto:${o.EMAIL}">${o.EMAIL}</a><button data-copy aria-label="${TR('Copiar el email')}" title="${TR('Copiar el email')}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8.5" y="8.5" width="12" height="12" rx="2.6"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></svg></button><i class="salto"></i><a href="https://www.linkedin.com/in/nestormontillabarriel/" target="_blank" rel="noopener">LinkedIn${EXT}</a><a href="https://github.com/nestor-mb" target="_blank" rel="noopener">GitHub${EXT}</a><a href="${CV}">CV</a>`});
   document.addEventListener('click',e=>{if(e.target.closest('[data-copy]'))copia(o.EMAIL,TR('Email copiado.'));const g=e.target.closest('[data-go]');if(g)o.to(+g.dataset.go)});
   size();addEventListener('resize',size)};
 
  /* ---------- enlace propio de cada parada: /#investigacion ---------- */
- const PARADAS=['Inicio','Trabajo','Dulcimelis','Histoguessr','SmartBench','Investigación','Tiempo libre','Contacto'];/* para la medición: iguales en los dos idiomas */
- const LEMAS=document.documentElement.lang==='en'?['','work','dulcimelis','histoguessr','smartbench','research','free-time','contact']:['','trabajo','dulcimelis','histoguessr','smartbench','investigacion','tiempo-libre','contacto'];
- const lema=()=>LEMAS.indexOf(location.hash.slice(1));
+ const PARADAS=['Inicio','Experiencia','Dulcimelis','Histoguessr','SmartBench','Investigación','Tiempo libre','Contacto'];/* para la medición: iguales en los dos idiomas */
+ const LEMAS=INGLES?['','experience','dulcimelis','histoguessr','smartbench','research','free-time','contact']:['','experiencia','dulcimelis','histoguessr','smartbench','investigacion','tiempo-libre','contacto'];
+ /* las direcciones de antes, /#trabajo y /#work, siguen valiendo */const lema=()=>{const h=location.hash.slice(1);return h==='trabajo'||h==='work'?1:LEMAS.indexOf(h)};
  o.enlace=k=>{/* cuenta como vista si te quedas un segundo; pasar de largo no */if(k)setTimeout(()=>{if(o.k===k&&window.umamiEvento)umamiEvento(`Parada ${k}: ${PARADAS[k]}`,1)},1000);const h=LEMAS[k];try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
  o.desdeEnlace=()=>{const i=lema();if(i>0)o.entra=i};
  addEventListener('hashchange',()=>{const i=lema();if(i>=0&&i!==o.k)o.to(i)});
