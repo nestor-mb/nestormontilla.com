@@ -78,6 +78,7 @@ A service that compared websites against the same criteria. New AI models made i
 **Current status.** It was never launched. New models made it less relevant and I decided to stop development. The code is open on GitHub, as a Codex skill.
 
 - [See it on GitHub](https://github.com/nestor-mb/ux-benchmark-skill)
+- [Why I stopped](https://nestormontilla.com/smartbench-postmortem.html)
 
 ## Research
 

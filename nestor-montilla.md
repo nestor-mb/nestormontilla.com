@@ -78,6 +78,7 @@ Servicio que comparaba webs con los mismos criterios. Los nuevos modelos de IA l
 **Situación actual.** No llegó a lanzarse. Los nuevos modelos le restaron sentido y decidí detener el desarrollo. El código está abierto en GitHub, como skill para Codex.
 
 - [Ver en GitHub](https://github.com/nestor-mb/ux-benchmark-skill)
+- [Por qué paré](https://nestormontilla.com/postmortem-smartbench.html)
 
 ## Investigación
 
