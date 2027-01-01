@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="strict-origin">
+<title>Three A/B tests for ElevenLabs, by Néstor Montilla</title>
+<link rel="icon" href="../icono.png">
+<link rel="preload" href="inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Inter;src:url(inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@property --x{syntax:"<percentage>";inherits:true;initial-value:50%}
+:root{color-scheme:light;--bg:#fdfcfc;--sand:#f5f3f1;--line:#ebe8e4;--dim:#777169;--text:#5f5a53;--ring:0 0 0 .5px #0003,0 1px 1px #0000000a,0 2px 4px #0000000a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:#000;font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,2.6vw,32px)}
+header{background:var(--sand)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;min-height:72px}
+header a{font-weight:500;font-size:17px;text-decoration:none;white-space:nowrap}header h1{font-size:15px;line-height:1.35;letter-spacing:0;font-weight:400;color:var(--text);text-align:right}
+h1,h2,h3{margin:0;text-wrap:balance}
+h1,h2{font-weight:350}
+.top h1{font-size:clamp(36px,5vw,60px);line-height:1.07;letter-spacing:-.035em;max-width:16ch}
+h2{font-size:clamp(28px,3vw,38px);line-height:1.15;letter-spacing:-.03em;max-width:26ch}
+h3{font-size:17px;line-height:1.4;font-weight:500}
+p{margin:0;max-width:62ch}a{color:inherit;text-underline-offset:3px}
+.top{background:var(--sand);position:relative;overflow:hidden;padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,104px)}
+.top .wrap{position:relative;z-index:1}
+.lead{color:var(--text);max-width:54ch;margin:22px 0 clamp(40px,5vw,72px);font-size:18px}
+.arc{position:absolute;left:50%;top:clamp(400px,39vw,570px);width:max(130vw,1300px);aspect-ratio:1;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle at 30% 8%,#f7a35c 0,#d7462b 13%,transparent 30%),radial-gradient(circle at 66% 7%,#8fc4f5 0,#3b74c9 14%,transparent 32%),#1f2f5c;overflow:hidden}
+.arc::after{content:"";position:absolute;inset:0 0 50%;opacity:.5;mix-blend-mode:overlay;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.list a{display:flex;flex-direction:column;justify-content:space-between;gap:36px;min-height:190px;padding:24px;border-radius:20px;background:#fff;box-shadow:var(--ring);text-decoration:none;font-size:20px;line-height:1.3;letter-spacing:-.015em}
+.list a:hover{box-shadow:0 0 0 1.5px #000}.list small{font-size:14px;letter-spacing:0;color:var(--dim)}
+.exp{border-top:1px solid var(--line)}.exp>.wrap{padding-block:clamp(48px,6.5vw,92px)}header+.exp{border-top:0}header+.exp>.wrap{padding-top:clamp(36px,4vw,56px)}
+@media(min-width:1240px){.exp>.wrap{border-inline:1px solid var(--line)}}
+.eye{font-size:14px;color:var(--dim);margin-bottom:12px}
+.intro{color:var(--text);margin:16px 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:16px}
+.url{font-size:15px}.url small{display:block;font-size:14px;color:var(--dim)}.url a{display:inline-block;padding-block:6px}
+.seg{display:inline-flex;background:#fff;border-radius:99px;box-shadow:var(--ring);padding:3px}
+.seg button{border:0;background:none;color:var(--dim);font:400 15px Inter,sans-serif;min-height:44px;padding:0 17px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#000;color:#fff}
+button:focus-visible,a:focus-visible,.ba:focus-within{outline:2px solid #2f6fd6;outline-offset:2px}
+.frame{padding:8px;background:#fff;border-radius:22px;box-shadow:var(--ring),0 30px 60px -30px #0005}.frame.mobile{max-width:406px;margin-inline:auto}
+.ba{position:relative;overflow:hidden;border-radius:15px;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:--x .45s cubic-bezier(.2,.7,.2,1)}
+.ba.on{transition:none}
+.ba img{display:block;width:100%;height:auto;pointer-events:none}.ba img+img{position:absolute;inset:0;height:100%;clip-path:inset(0 0 0 var(--x))}
+.ba i{position:absolute;inset-block:0;left:var(--x);width:2px;margin-left:-1px;background:#000;pointer-events:none}
+.ba i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:#000 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 7l-5 5 5 5M15 7l5 5-5 5'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 2px 10px #0004}
+.ba b{position:absolute;bottom:14px;padding:6px 13px;border-radius:99px;background:#000;color:#fff;font-size:14px;font-weight:400;line-height:1.4;pointer-events:none;transition:opacity .2s}
+.ba b.l{left:14px}.ba b.r{right:14px}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:20px}
+.why>div{background:var(--sand);border-radius:20px;padding:24px}.why p{margin-top:8px;font-size:15px;color:var(--text)}
+.plan{margin:36px 0 0;border-top:1px solid var(--line)}
+.plan div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.4fr);gap:4px 28px;padding:18px 0;border-bottom:1px solid var(--line)}
+.plan dt{font-weight:500}.plan dd{margin:0;max-width:70ch;color:var(--text)}
+footer{border-top:1px solid var(--line);background:var(--sand);padding-block:clamp(56px,7vw,96px) 40px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 18px}
+.go{display:inline-flex;align-items:center;justify-content:center;border-radius:99px;background:#000;color:#fff;font-size:17px;min-height:54px;padding:0 28px;text-decoration:none}.go:hover{background:#3b3835}.go.alt{background:#fff;color:#000;box-shadow:var(--ring)}.go.alt:hover{box-shadow:0 0 0 1.5px #000}
+.more{display:flex;flex-wrap:wrap;gap:0 26px;font-size:15px}.more a{padding-block:10px}
+.small{font-size:14px;color:var(--dim);margin-top:clamp(40px,5vw,64px);max-width:82ch}
+@media(max-width:860px){.list,.why{grid-template-columns:minmax(0,1fr)}.list a{min-height:0;gap:14px}.arc{top:470px;height:3000px;aspect-ratio:auto;border-radius:650px 650px 0 0;background:linear-gradient(100deg,#d7462b 38%,#3b74c9 62%)}.plan div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.go{width:100%}.seg button{padding:0 14px}}
+@media(prefers-reduced-motion:reduce){.ba,.ba b{transition:none}}
+</style></head><body>
+<header><div class="wrap"><a href="https://nestormontilla.com/en.html">Néstor Montilla</a><h1>Three A/B tests for elevenlabs.io</h1></div></header>
+<section class="exp" id="hero"><div class="wrap">
+<p class="eye">Test 1</p><h2>Let visitors generate speech from the hero</h2><p class="intro">Today the demo sits behind a card and the main button says “Log in with Google”. In the variant, people can generate speech straight away.</p>
+<div class="cmp" data-k="hero">
+<div class="bar"><div class="url"><a href="https://elevenlabs.io/text-to-speech" target="_blank" rel="noopener">elevenlabs.io/text-to-speech ↗</a></div>
+<div class="seg" role="group" aria-label="Screen"><button data-d="desktop">Desktop</button><button data-d="mobile">Mobile</button></div></div>
+<div class="frame"><div class="ba"><img alt="Before: Text to speech page with a Log in with Google button under the headline and two cards below"><img alt="After: Same page with a text box, three sample chips and a Generate speech button under the headline"><i></i><b class="l">Before</b><b class="r">After</b><input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Let visitors generate speech from the hero"></div></div>
+</div>
+<div class="why"><div><h3>What I saw</h3><p>The demo needs no account, but it is hidden behind a card. The main button asks a first-time visitor to log in.</p></div><div><h3>What changes</h3><p>The same demo starts in the hero, with text already written. Google login stays, as a link for people who have an account.</p></div><div><h3>Why it should win</h3><p>People hear the voice before they are asked to sign up, so they have a reason to accept.</p></div></div>
+<dl class="plan">
+<div><dt>Hypothesis</dt><dd>If new visitors can generate speech from the hero, more of them will create an account, because they judge the product before being asked to commit.</dd></div>
+<div><dt>Steps to the first voice</dt><dd>Today there are three: open the card, pick or write a text, and generate. In the variant there is one: generate.</dd></div>
+<div><dt>Primary metric</dt><dd>Completed sign-ups per new visitor. Generations will rise almost by design, so they only serve to explain the result.</dd></div>
+<div><dt>Guardrails</dt><dd>Google sign-ins from returning users, paid starts within 14 days, anonymous generation cost per sign-up, and page speed.</dd></div>
+<div><dt>How it could lose</dt><dd>The free taste may be enough for casual visitors. The text box also pushes down the document reader card, which could matter more than it seems.</dd></div>
+</dl>
+</div></section>
+<section class="exp" id="signup"><div class="wrap">
+<p class="eye">Test 2</p><h2>Show the generated clip in the sign-up form</h2><p class="intro">A visitor generates a clip and clicks “Sign up”. Today the form hides that clip. In the variant, the form shows it and offers to keep it.</p>
+<div class="cmp" data-k="signup">
+<div class="bar"><div class="url"><a href="https://elevenlabs.io/text-to-speech" target="_blank" rel="noopener">elevenlabs.io/text-to-speech ↗</a><small>Generate a clip and click “Sign up” to see this form</small></div>
+<div class="seg" role="group" aria-label="Screen"><button data-d="desktop">Desktop</button><button data-d="mobile">Mobile</button></div></div>
+<div class="frame"><div class="ba"><img alt="Before: Create an account form over a blurred background"><img alt="After: Form titled Keep this voiceover, showing the clip text, a waveform and Adam, 0:06"><i></i><b class="l">Before</b><b class="r">After</b><input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Show the generated clip in the sign-up form"></div></div>
+</div>
+<div class="why"><div><h3>What I saw</h3><p>The form blurs out the clip the visitor has just made. The copy says “Create an account” and “Fill out your details below”.</p></div><div><h3>What changes</h3><p>The clip moves into the form, with its text, voice and length. The headline says what the account is for. The fields are untouched.</p></div><div><h3>Why it should win</h3><p>People value what they have made, and the form now offers to keep it.</p></div></div>
+<dl class="plan">
+<div><dt>Hypothesis</dt><dd>If the form shows the clip and promises to keep it, more visitors who generated speech will finish signing up.</dd></div>
+<div><dt>Primary metric</dt><dd>Completed sign-ups per visitor who opens the form after generating a clip.</dd></div>
+<div><dt>Guardrails</dt><dd>First generation inside the product within 24 hours, duplicate accounts, and form errors on mobile.</dd></div>
+<div><dt>Needed first</dt><dd>The clip must really be waiting in the new account. I couldn’t check whether it is today, because I didn’t create one. Without that, the promise is false and the test shouldn’t run.</dd></div>
+<div><dt>How it could lose</dt><dd>On small phones the clip pushes the submit button down. If completion drops only there, shorten the clip card before discarding the idea.</dd></div>
+</dl>
+</div></section>
+<section class="exp" id="pricing"><div class="wrap">
+<p class="eye">Test 3</p><h2>Show minutes of speech and usage rights on each plan</h2><p class="intro">Today visitors have to scroll to find out how much speech each plan includes. In the variant, it is under each button.</p>
+<div class="cmp" data-k="pricing">
+<div class="bar"><div class="url"><a href="https://elevenlabs.io/pricing" target="_blank" rel="noopener">elevenlabs.io/pricing ↗</a></div>
+<div class="seg" role="group" aria-label="Screen"><button data-d="desktop">Desktop</button><button data-d="mobile">Mobile</button></div></div>
+<div class="frame"><div class="ba"><img alt="Before: Pricing cards for Free, Starter, Creator and Pro with buttons and feature lists"><img alt="After: Same cards with monthly minutes of speech and usage rights under each button"><i></i><b class="l">Before</b><b class="r">After</b><input type="range" min="0" max="100" value="50" aria-label="Compare before and after: Show minutes of speech and usage rights on each plan"></div></div>
+</div>
+<div class="why"><div><h3>What I saw</h3><p>On desktop, credits appear 1,140 px down and included minutes at 4,055 px. The Free card doesn’t say that commercial use is excluded.</p></div><div><h3>What changes</h3><p>Two lines under each button: monthly speech and usage rights. Both come from your own comparison table and fill space that was empty.</p></div><div><h3>Why it should win</h3><p>Visitors can match a plan to a project without converting credits, and see the main reason to pay when they choose.</p></div></div>
+<dl class="plan">
+<div><dt>Hypothesis</dt><dd>If each plan states minutes and commercial rights beside its button, more visitors will start a paid plan, because they can tell which one fits.</dd></div>
+<div><dt>Primary metric</dt><dd>Paid checkouts per pricing visitor.</dd></div>
+<div><dt>Guardrails</dt><dd>Revenue per visitor, the split between Starter and Creator, refunds, and support contacts about credits.</dd></div>
+<div><dt>How it could lose</dt><dd>Clear minutes may send people to a cheaper plan. Starter gives about 30 minutes, which is plenty for many. More checkouts with less revenue is a loss.</dd></div>
+<div><dt>Watch out for</dt><dd>Credits also pay for music, sound effects and dubbing. The line says “of speech” so it doesn’t promise the same for everything.</dd></div>
+</dl>
+</div></section>
+<footer><div class="wrap"><h2>See more of my work</h2>
+<div class="cta"><a class="go" href="https://nestormontilla.com/en.html">Visit my website</a><a class="go alt" href="../cv-nestor-montilla-en.pdf">See my CV (PDF)</a></div>
+<div class="more"><a href="../video-ads-claude-elevenlabs.html">How I made 97 video ads with Claude and ElevenLabs</a><a href="https://www.linkedin.com/in/nestormontillabarriel/">LinkedIn</a></div>
+<p class="small">I built this with Claude as a coding partner. The screenshots show elevenlabs.io on 26 December 2026, logged out, from Spain. Each “After” is my prototype running on the live page, not a test that ElevenLabs has launched.</p></div></footer>
+<script>{
+document.querySelectorAll('.cmp').forEach(box=>{
+ const k=box.dataset.k,ba=box.querySelector('.ba'),[a,b]=ba.querySelectorAll('img'),[l,r]=ba.querySelectorAll('b'),range=ba.querySelector('input');
+ let d,rest=50;
+ const set=x=>{x=Math.max(0,Math.min(100,x));ba.style.setProperty('--x',x+'%');range.value=Math.round(x);range.setAttribute('aria-valuetext',`${Math.round(x)}% before, ${100-Math.round(x)}% after`);l.style.opacity=x<(d==='mobile'?24:9)?0:1;r.style.opacity=x>(d==='mobile'?78:92)?0:1};
+ const draw=v=>{d=v;const m=d==='mobile';
+  box.querySelectorAll('[data-d]').forEach(e=>e.setAttribute('aria-pressed',e.dataset.d===d));
+  [a,b].forEach((g,i)=>{g.width=m?414:1280;g.height=m?897:(k==='signup'?800:809);g.src=`img/${k}-${'ab'[i]}-${d}.jpg`});
+  box.querySelector('.frame').className='frame '+d;rest=k==='hero'&&!m?30:50;set(rest)};
+ const at=e=>{const q=ba.getBoundingClientRect();set((e.clientX-q.left)/q.width*100)};
+ ba.onpointerdown=e=>{if(e.pointerType!=='mouse')ba.setPointerCapture(e.pointerId);ba.classList.add('on');at(e)};
+ ba.onpointermove=e=>{if(e.pointerType==='mouse'||e.buttons){ba.classList.add('on');at(e)}};
+ ba.onpointerleave=e=>{ba.classList.remove('on');if(e.pointerType==='mouse')set(rest)};
+ range.oninput=()=>set(+range.value);
+ box.querySelector('.seg').onclick=e=>{const v=e.target.dataset.d;if(v)draw(v)};
+ draw(innerWidth<700?'mobile':'desktop');
+});
+}</script></body></html>
